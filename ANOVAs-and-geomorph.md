@@ -1,5 +1,5 @@
 Within geomorph are several functions that perform analysis of variance (ANOVA), including
-`procD.lm`,`procD.pgls`, `advanced.procD.lm`, `trajectory,analysis()`, `bilat.symmetry`, `procD.allometry`
+`procD.lm`,`procD.pgls`, `advanced.procD.lm`, `trajectory,analysis`, `bilat.symmetry`, `procD.allometry`
 
 Inherent in all of these functions is a common philosophy for ANOVA (although other philosophies exist).  The geomorph ANOVA philosophy is that: 
 
