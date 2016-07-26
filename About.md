@@ -20,7 +20,7 @@ and
 # Here is a list of some general features of the present version of geomorph:
 
 ## Shape Variable Generation
-* GPA of landmarks (points) and semilandmarks (curve and surface points) using bending energy of Procrustes distance minimization.
+* GPA of landmarks (points) and semilandmarks (curve and surface points) using bending energy or Procrustes distance minimization.
 
 ## Statistical Analyses
 * Analysis of Bilateral Symmetry (with calculation of symmetric and asymmetric shape components)
