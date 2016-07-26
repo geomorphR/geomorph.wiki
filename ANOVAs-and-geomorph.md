@@ -189,4 +189,4 @@ Notice that ignoring the alternative effects (by not using RRPP) meant failing t
 
 There are various other options that can be explored, including verbose output, pairwise comparisons, random iterations, etc.  Most important options account for the difference in functions, and are used after first making a determination with procD.lm for how to proceed, especially when analyses contain multiple groups.  Understanding how ANOVA works in geomorph and understanding how to interpret output will influence the other functions to use.
 
-- Mike Collyer
+--- Mike Collyer
