@@ -90,7 +90,7 @@ fit5 <- lm(pupfish$CS ~ pupfish$Sex + pupfish$Pop) # models sexual dimorphism an
 fit6 <- lm(pupfish$CS ~ pupfish$Sex * pupfish$Pop) # models population variation in sexual dimorphism
 ```
 
-#One can do ANOVA two ways:
+### One can do ANOVA two ways:
 ```{r eval=FALSE}
 > anova(fit6)
 Analysis of Variance Table
