@@ -14,7 +14,7 @@ When using geomorph in publications, please cite the software with version and t
 
 and
 
-`Adams, D.C., M. L. Collyer, and E. Sherratt. 2015 geomorph: Software for geometric morphometric analyses. R package version 2.1.x. http://cran.r-project.org/web/ packages/geomorph/index.html.`
+`Adams, D.C., M. L. Collyer, and E. Sherratt. 2016 geomorph: Software for geometric morphometric analyses. R package version 3.0.x. http://cran.r-project.org/web/ packages/geomorph/index.html.`
 
 
 # Here is a list of some general features of the present version of geomorph:
