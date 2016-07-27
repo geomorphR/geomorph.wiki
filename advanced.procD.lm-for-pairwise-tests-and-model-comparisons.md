@@ -1,11 +1,11 @@
-In geomorph 2.1.5, we decided to deprecate the functions, `pairwiseD.test` and `pairwise.slope.test`.   Our reason for this was two-fold.  First, recent updates by CRAN rendered these functions unstable.  These functions depended on the model.frame family of base functions, which were updated by CRAN.  We tried to find solutions but the updated pairwise functions were worse than non-functioning functions, as they sometimes provided incorrect results (owing to strange sorting of rows in design matrices).  We realized that we were in a position that required a complete overhaul of these functions, if we wanted to maintain them.  Second, because advanced.procD.lm was already capable of pairwise tests and did not suffer from the same issues, we realized we did not have to update the other functions, but could instead help users understand how to use `advancd.procD.lm`.  Basically, this blog post is a much better use of time than trying again and again to fix broken functions.  Before reading on, if you have not already read the wiki page on [ANOVA in geomorph](https://github.com/geomorphR/geomorph/wiki/ANOVAs-and-geomorph), it would probably be worth your time to read that post first.
+In geomorph 2.1.5, we decided to deprecate the functions, `pairwiseD.test` and `pairwise.slope.test`.   Our reason for this was two-fold.  First, recent updates by CRAN rendered these functions unstable.  These functions depended on the model.frame family of base functions, which were updated by CRAN.  We tried to find solutions but the updated pairwise functions were worse than non-functioning functions, as they sometimes provided incorrect results (owing to strange sorting of rows in design matrices).  We realized that we were in a position that required a complete overhaul of these functions, if we wanted to maintain them.  Second, because `advanced.procD.lm` was already capable of pairwise tests and did not suffer from the same issues, we realized we did not have to update the other functions, but could instead help users understand how to use `advancd.procD.lm`.  Basically, this blog post is a much better use of time than trying again and again to fix broken functions.  Before reading on, if you have not already read the wiki page on [ANOVA in geomorph](https://github.com/geomorphR/geomorph/wiki/ANOVAs-and-geomorph), it would probably be worth your time to read that post first.
 
 There are three topics covered on this page:   
-1. advanced.procD.lm as a model comparison test
+1. `advanced.procD.lm` as a model comparison test
 2. "full" randomization versus randomized residual permutation procedure (RRPP)
 3. pairwise tests.  
 
-These topics are not independent.  It is hoped that users realize that pairwise tests are nothing more than using the same resampling experiment for ANOVA for all pairwise test statistics.  Thus, understanding the first two topics makes the pairwise options of advanced.procD.lm obvious to manipulate.  (Note that the term ANOVA is used here to include univariate and multivariate ANOVA.  The ANOVA results in geomorph functions are not obtained differently for univariate and multivariate data.)
+These topics are not independent.  It is hoped that users realize that pairwise tests are nothing more than using the same resampling experiment for ANOVA for all pairwise test statistics.  Thus, understanding the first two topics makes the pairwise options of `advanced.procD.lm` obvious to manipulate.  (Note that the term ANOVA is used here to include univariate and multivariate ANOVA.  The ANOVA results in geomorph functions are not obtained differently for univariate and multivariate data.)
 
 Model comparisons: As explained in the ANOVA blog post, we use comparisons of model (sum of squared) error to calculate effects (sum of squares, SS).  An "effect" is described by the variables contained in one model and lacked in another.  For example, using the `plethodon` data,
 
@@ -116,7 +116,7 @@ attr(,"contrasts")$species`
 [1] "contr.treatment"
 ```
 
-The fit2 model is more "complex" but contains the element of the fit1 model.  (It can also be seen that the species "effect" allows two means instead of one.  The first species becomes the intercept [second column = 0] and the second species changes the value of the intercept [second column = 1].  More on this here.)  If one wanted to evaluate the species effect, he could compare the error produced by the two models, since "species" is contained in one but lacked in the other.  This is what is done with advanced.procD.lm, e.g.
+The fit2 model is more "complex" but contains the element of the fit1 model.  (It can also be seen that the species "effect" allows two means instead of one.  The first species becomes the intercept [second column = 0] and the second species changes the value of the intercept [second column = 1].  More on this here.)  If one wanted to evaluate the species effect, he could compare the error produced by the two models, since "species" is contained in one but lacked in the other.  This is what is done with `advanced.procD.lm`, e.g.
 
 ```{r eval = FALSE}
 > advanced.procD.lm(fit1, fit2)
@@ -130,7 +130,7 @@ species 38 0.16768 0.029258 6.6304 4.9691 0.001
 
 This is how this ANOVA should be interpreted: first, there are 40 salamanders in these data.  The intercept model (fit1) estimates the mean.  Therefore there are 40 - 1 = 39 degrees of freedom.  The species model (fit2) estimates two means.  Therefore there are 40 - 2 = 38 degrees of freedom.  From the "predicted" values (one multivariate mean or two multivariate means, depending on model), residuals are obtained,  their Procrustes distances to predicted values are calculated (the procD part of the function name), and the squared distances are summed to find the sum of squared error (SSE) for each model.  Error can only decrease with more model effects.  By adding the species effect, the change in SSE was 0.029258, which is the model effect.  For descriptive purposes, this can be converted to an F value by dividing the effect SS by the difference in degrees of freedom (1 df), then dividing this value by the SSE of the full model divided by its degrees of freedom (38 df).  This is a measure of effect size.  More importantly, the effect size can also be evaluated by the position of the observed SS in the distribution of random SS.  Since we did not specify the number of permutations, the default is used (999 plus the observed).  The observed SS is 4.813 standard deviations from the expected value of 0 under the null hypothesis, with a probability of being exceeded of 0.001 (the P-value).  ANOVA with RRPP indicates that in every random permutation, the residuals of the "reduced" model are randomzied.
 
-For comparison, here are the results from procD.lm on fit2, using RRPP
+For comparison, here are the results from `procD.lm` on fit2, using RRPP
 
 ```{r eval = FALSE}
 > procD.lm(fit2, RRPP=TRUE)
@@ -166,7 +166,7 @@ Full randomization versus RRPP: To better appreciate the difference between RRPP
 
 `fit3 <- lm(Y ~ species + site)`
 
-Now we have options!  First, let's just use procD.lm and forget about model comparisons... sort of.  We will do this with both full randomization and RRPP
+Now we have options!  First, let's just use `procD.lm` and forget about model comparisons... sort of.  We will do this with both full randomization and RRPP
 
 ```{r eval = FALSE}
 > procD.lm(fit3, RRPP=FALSE)
@@ -227,7 +227,7 @@ Residuals    36 0.072422 0.002012
 Total        39 0.196940  
 ``` 
 
-It should be appreciated that because full randomization ignores the effects already added to the model (e.g., species and site, before the interaction is added), spurious results can occur.  This could be significant effects rendered non-significant, or non-significant effects rendered significant.  The reason advanced.procD.lm is useful is that it allows creativity rather than the simple on/off switch for RRPP in procD.lm.
+It should be appreciated that because full randomization ignores the effects already added to the model (e.g., species and site, before the interaction is added), spurious results can occur.  This could be significant effects rendered non-significant, or non-significant effects rendered significant.  The reason `advanced.procD.lm` is useful is that it allows creativity rather than the simple on/off switch for RRPP in `procD.lm`.
 
 Model comparisons redux: Here is a simple exercise.  Let's do all logical model comparisons of the model fits we have thus far, using `advanced.procD.lm`.
 
@@ -257,7 +257,7 @@ species+site              37 0.103307
 species+site+species:site 36 0.072422 0.030885 15.352 9.4351 0.001
 ```
 
-The Z values in each test are approximately the same as procD.lm with RRPP.  The SS values are exactly the same!  (The F values are not, as the error SS changes in each case.)  So, it might not be clear why advanced.procD.lm is useful.  Here is something that cannot be done with procD.lm.
+The Z values in each test are approximately the same as `procD.lm` with RRPP.  The SS values are exactly the same!  (The F values are not, as the error SS changes in each case.)  So, it might not be clear why `advanced.procD.lm` is useful.  Here is something that cannot be done with `procD.lm`.
 
 ```{r eval = FALSE}
 > advanced.procD.lm(fit2, fit4)
@@ -269,7 +269,7 @@ species                   38 0.167682
 species+site+species:site 36 0.072422 0.09526 23.676 9.6226 0.001
 ```
 
-The usefulness is that advanced.procD.lm can be used with any comparison of nested models.  The models do not have to differ by one effect.  Also, a "full" model evaluation can be done as
+The usefulness is that `advanced.procD.lm` can be used with any comparison of nested models.  The models do not have to differ by one effect.  Also, a "full" model evaluation can be done as
 
 ```{r eval = FALSE}
 > advanced.procD.lm(fit1, fit4)
@@ -281,7 +281,7 @@ ANOVA with RRPP
 species+site+species:site 36 0.072422 0.12452 20.632 7.3273 0.001
 ```
 
-Understanding that any two nested models can be compared, and that advanced.procD.lm uses RRPP exclusively, one can use the resampling experiment to perform pairwise comparisons for model effects that describe groups.
+Understanding that any two nested models can be compared, and that `advanced.procD.lm` uses RRPP exclusively, one can use the resampling experiment to perform pairwise comparisons for model effects that describe groups.
 
 Pairwise tests: When one or more model effects are factors (categorical), pairwise statistics can be calculated and statistically evaluated with `advanced.prcoD.lm`.  This is accomplished with the groups operator within the function.  E.g.,
 
@@ -339,7 +339,7 @@ Teyah:Symp     0.589     0.001      0.001      1.000
 
 This has a profound effect.  Many of the previous significant pairwise differences in means are now not significant, after accounting for general species and site effects.  One should always be careful when interpreting results to understand the null hypothesis.  The former test assumes a null hypothesis of no differences among means; the latter test assumes a null hypothesis of no difference among means, given species and site effects.  These are two different things!
 
-When using advanced.procD.lm, one can add covariates or other factors that might be extraneous sources of variation.  For example, if we wanted to repeat the last test but also account for body size, the following could be done.  (Also notice via this example, that making model fits beforehand is not necessary.)
+When using `advanced.procD.lm`, one can add covariates or other factors that might be extraneous sources of variation.  For example, if we wanted to repeat the last test but also account for body size, the following could be done.  (Also notice via this example, that making model fits beforehand is not necessary.)
 
 ```{r eval = FALSE}
 > advanced.procD.lm(Y ~ log(CS) + species + site, ~ log(CS) + species*site, groups = ~species*site)
@@ -488,13 +488,13 @@ In this case, the LS means comparison is meaningful and the rest can be ignored.
 
 3. If groups represent a factorial interaction (e.g., species*site), one should also consider main effects in the reduced model.  If not, then an intercept can comprise the reduced model.
 
-Ultimately, the advanced.procD.lm function has the capacity to compare a multitude of different reduced and full models and perform specialized pairwise tests.  For example, one could do this:
+Ultimately, the `advanced.procD.lm` function has the capacity to compare a multitude of different reduced and full models and perform specialized pairwise tests.  For example, one could do this:
 
 ```{r eval = FALSE}
 advanced.procD.lm(Y ~ log(CS) + site, ~ log(CS)*site*species, groups = ~ species, slope = log(CS), angle.type = "rad")
 ```
 
-Doing this would require a lucid reason to think the residuals of the reduced model are the appropriate exchangeable units under a null hypothesis and that comparing species only, despite an interaction with site, is an appropriate thing to do.  Although advanced.procD.lm can handle it, it is the user's responsibility to validate the output as legitimate.
+Doing this would require a lucid reason to think the residuals of the reduced model are the appropriate exchangeable units under a null hypothesis and that comparing species only, despite an interaction with site, is an appropriate thing to do.  Although `advanced.procD.lm` can handle it, it is the user's responsibility to validate the output as legitimate.
 
 We hope that this tutorial and the Q & A that will result will be more edifying than the previous pairwiseD.test and pairwise.slope.test, which although more straightforward at first, were less flexible.  With a little patience and practice, this function will become clear.
 
