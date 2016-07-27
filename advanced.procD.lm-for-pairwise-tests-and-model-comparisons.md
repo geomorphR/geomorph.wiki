@@ -499,3 +499,5 @@ Doing this would require a lucid reason to think the residuals of the reduced mo
 We hope that this tutorial and the Q & A that will result will be more edifying than the previous pairwiseD.test and pairwise.slope.test, which although more straightforward at first, were less flexible.  With a little patience and practice, this function will become clear.
 
 More analytical details found [here](http://stats.stackexchange.com/questions/66516/meaning-of-design-in-design-matrix).
+
+--- Mike Collyer
