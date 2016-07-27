@@ -3,7 +3,7 @@ In geomorph 2.1.5, we decided to deprecate the functions, `pairwiseD.test` and `
 There are three topics covered on this page:   
 1. `advanced.procD.lm` as a model comparison test
 2. "full" randomization versus randomized residual permutation procedure (RRPP)
-3. **pairwise tests**  
+3. pairwise tests  
 
 These topics are not independent.  It is hoped that users realize that pairwise tests are nothing more than using the same resampling experiment for ANOVA for all pairwise test statistics.  Thus, understanding the first two topics makes the pairwise options of `advanced.procD.lm` obvious to manipulate.  (Note that the term ANOVA is used here to include univariate and multivariate ANOVA.  The ANOVA results in geomorph functions are not obtained differently for univariate and multivariate data.)
 
