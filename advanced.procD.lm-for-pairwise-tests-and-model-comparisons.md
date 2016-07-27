@@ -1,11 +1,9 @@
 In geomorph 2.1.5, we decided to deprecate the functions, `pairwiseD.test` and `pairwise.slope.test`.   Our reason for this was two-fold.  First, recent updates by CRAN rendered these functions unstable.  These functions depended on the model.frame family of base functions, which were updated by CRAN.  We tried to find solutions but the updated pairwise functions were worse than non-functioning functions, as they sometimes provided incorrect results (owing to strange sorting of rows in design matrices).  We realized that we were in a position that required a complete overhaul of these functions, if we wanted to maintain them.  Second, because `advanced.procD.lm` was already capable of pairwise tests and did not suffer from the same issues, we realized we did not have to update the other functions, but could instead help users understand how to use `advancd.procD.lm`.  Basically, this blog post is a much better use of time than trying again and again to fix broken functions.  Before reading on, if you have not already read the wiki page on [ANOVA in geomorph](https://github.com/geomorphR/geomorph/wiki/ANOVAs-and-geomorph), it would probably be worth your time to read that post first.
 
 There are three topics covered on this page:   
-1. `advanced.procD.lm` as a model comparison test
-
-2. "full" randomization versus randomized residual permutation procedure (RRPP)
-
-3. pairwise tests  
+1. `advanced.procD.lm` as a model comparison test  
+2. "full" randomization versus randomized residual permutation procedure (RRPP)  
+3. pairwise tests   
 
 These topics are not independent.  It is hoped that users realize that pairwise tests are nothing more than using the same resampling experiment for ANOVA for all pairwise test statistics.  Thus, understanding the first two topics makes the pairwise options of `advanced.procD.lm` obvious to manipulate.  (Note that the term ANOVA is used here to include univariate and multivariate ANOVA.  The ANOVA results in geomorph functions are not obtained differently for univariate and multivariate data.)
 
