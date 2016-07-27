@@ -18,9 +18,11 @@ Model comparisons: As explained in the ANOVA blog post, we use comparisons of mo
 > site <- plethodon$site
 > fit1 <- lm(Y ~ 1) # effects = intercept
 > fit2 <- lm(Y ~ species) # effects = intercept + species
+```
 
 we have created two models, fit1 and fit 2.  It is easiest to appreciate the difference between these models by looking at the model matrices.
 
+```{r eval = FALSE}
 > model.matrix(fit1)
    (Intercept)
 1            1
@@ -112,9 +114,11 @@ attr(,"assign")
 attr(,"contrasts")
 attr(,"contrasts")$species`
 [1] "contr.treatment"
+```
 
 The fit2 model is more "complex" but contains the element of the fit1 model.  (It can also be seen that the species "effect" allows two means instead of one.  The first species becomes the intercept [second column = 0] and the second species changes the value of the intercept [second column = 1].  More on this here.)  If one wanted to evaluate the species effect, he could compare the error produced by the two models, since "species" is contained in one but lacked in the other.  This is what is done with advanced.procD.lm, e.g.
 
+```{r eval = FALSE}
 > advanced.procD.lm(fit1, fit2)
 
 ANOVA with RRPP
@@ -122,11 +126,12 @@ ANOVA with RRPP
         df     SSE       SS      F      Z     P
         39 0.19694                            
 species 38 0.16768 0.029258 6.6304 4.9691 0.001
+```
 
 This is how this ANOVA should be interpreted: first, there are 40 salamanders in these data.  The intercept model (fit1) estimates the mean.  Therefore there are 40 - 1 = 39 degrees of freedom.  The species model (fit2) estimates two means.  Therefore there are 40 - 2 = 38 degrees of freedom.  From the "predicted" values (one multivariate mean or two multivariate means, depending on model), residuals are obtained,  their Procrustes distances to predicted values are calculated (the procD part of the function name), and the squared distances are summed to find the sum of squared error (SSE) for each model.  Error can only decrease with more model effects.  By adding the species effect, the change in SSE was 0.029258, which is the model effect.  For descriptive purposes, this can be converted to an F value by dividing the effect SS by the difference in degrees of freedom (1 df), then dividing this value by the SSE of the full model divided by its degrees of freedom (38 df).  This is a measure of effect size.  More importantly, the effect size can also be evaluated by the position of the observed SS in the distribution of random SS.  Since we did not specify the number of permutations, the default is used (999 plus the observed).  The observed SS is 4.813 standard deviations from the expected value of 0 under the null hypothesis, with a probability of being exceeded of 0.001 (the P-value).  ANOVA with RRPP indicates that in every random permutation, the residuals of the "reduced" model are randomzied.
 
 For comparison, here are the results from procD.lm on fit2, using RRPP
-
+```{r eval = FALSE}
 > procD.lm(fit2, RRPP=TRUE)
 
 Type I (Sequential) Sums of Squares and Cross-products
@@ -137,6 +142,7 @@ Randomized Residual Permutation Procedure used
 species    1 0.029258 0.0292578 0.14856 6.6304 4.8448   0.001
 Residuals 38 0.167682 0.0044127                              
 Total     39 0.196940    
+```
 
 Notice that the summary statistics are the exact same (except Z and maybe P.value, as these depend on random outcomes).  This is the case if the reduced model is the most basic "null" model (contains only an intercept) and there is only one effect.  This time, let's do the same thing without RRPP.
 
