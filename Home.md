@@ -1,3 +1,4 @@
+![](https://github.com/geomorphR/geomorph/blob/gh-pages/images/geomorph.png)
 # Welcome to the geomorph wiki!
 
 _geomorph_ is a freely available software package for geometric morphometric analyses of two- and three-dimensional landmark (shape) data in the *R* statistical computing environment. It can be installed from the Comprehensive *R* Archive Network, [CRAN](http://cran.r-project.org/web/packages/geomorph/).
