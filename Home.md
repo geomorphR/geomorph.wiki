@@ -1,7 +1,7 @@
 # Welcome to the geomorph wiki!
 
-_geomorph_ is a freely available software package for geometric morphometric analyses of two- and three-dimensional landmark (shape) data in the *R* statistical computing environment. It can be installed from the Comprehensive *R* Archive Network, CRAN <http://cran.r-project.org/web/packages/geomorph/>.
-Occasionally, we make updates between uploads to CRAN. Users can install via GitHub the current beta version from <https://github.com/geomorphR/geomorph>.  
+_geomorph_ is a freely available software package for geometric morphometric analyses of two- and three-dimensional landmark (shape) data in the *R* statistical computing environment. It can be installed from the Comprehensive *R* Archive Network, [CRAN](http://cran.r-project.org/web/packages/geomorph/).
+Occasionally, we make updates between uploads to CRAN. Users can install via [GitHub](<https://github.com/geomorphR/geomorph>) the current beta version. Details on installation [here](https://github.com/geomorphR/geomorph/wiki/Installing-geomorph).  
 
 _geomorph_ provides routines for all stages of a geometric morphometric analysis in two and three-dimensions. It allows one to read, manipulate, and digitize 2D and 3D landmark data, generate shape variables via Procrustes analysis for points, curves and surfaces, perform statistical analyses of shape variation and covariation, and provide graphical depictions of shapes and patterns of shape variation. _geomorph_  follows the data structures previously utilized in R in the 'shapes' package as well as in J. Claude's book 'Morphometrics with R'.
 
