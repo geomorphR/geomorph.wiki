@@ -67,4 +67,4 @@ and
 
 Over time we will incorporate additional routines in geomorph to enhance its flexibility.
 
-Contributors: Dean Adams, Mike Collyer, and Emma Sherratt
+Contributors: Dean Adams, Mike Collyer, Antigoni Kaliontzopoulou, and Emma Sherratt
