@@ -12,4 +12,7 @@
 [ANOVAS part 1](https://github.com/geomorphR/geomorph/wiki/ANOVAs-and-geomorph)  
 [ANOVAS part 2](https://github.com/geomorphR/geomorph/wiki/advanced.procD.lm-for-pairwise-tests-and-model-comparisons)  
 
+## Asking for more help?
+[Contact us in the geomorph forum](https://groups.google.com/d/forum/geomorph-r-package)  
+
 
