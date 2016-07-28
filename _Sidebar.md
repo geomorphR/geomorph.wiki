@@ -6,7 +6,8 @@
 
 ## Tips and Tricks wikis:
 [The geomorph data frame](https://github.com/geomorphR/geomorph/wiki/geomorph.data.frame)  
-[Combining 3D arrays](https://github.com/geomorphR/geomorph/wiki/Using-abind-to-Combine-3D-Arrays)  
+[Combining 3D arrays](https://github.com/geomorphR/geomorph/wiki/Using-abind-to-Combine-3D-Arrays) 
+[Plotting a PCA biplot with TPS grids](https://github.com/geomorphR/geomorph/wiki/Plotting-PCA-with-TPS-grids)   
 [Shape changes and hypothetical shapes](https://github.com/geomorphR/geomorph/wiki/Shape-Changes-and-Hypothetical-Shapes)  
 [ANOVAS part 1](https://github.com/geomorphR/geomorph/wiki/ANOVAs-and-geomorph)  
 [ANOVAS part 2](https://github.com/geomorphR/geomorph/wiki/advanced.procD.lm-for-pairwise-tests-and-model-comparisons)  
