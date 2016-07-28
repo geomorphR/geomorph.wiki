@@ -1,0 +1,12 @@
+![](https://github.com/geomorphR/geomorph/blob/gh-pages/images/geomorph.png)
+
+## Getting started:
+[About geomorph](https://github.com/geomorphR/geomorph/wiki/About)  
+[How to Install geomorph](https://github.com/geomorphR/geomorph/wiki/Installing-geomorph)  
+[Download the user guide PDF](https://github.com/geomorphR/geomorph/blob/gh-pages/Quick_Guide_to_Geomorph-3.0.pdf)  
+
+## Tips and Tricks wikis:
+[The geomorph data frame](https://github.com/geomorphR/geomorph/wiki/geomorph.data.frame)  
+[Combining 3D arrays](https://github.com/geomorphR/geomorph/wiki/Using-abind-to-Combine-3D-Arrays)  
+[ANOVAS part 1](https://github.com/geomorphR/geomorph/wiki/ANOVAs-and-geomorph)  
+[ANOVAS part 2](https://github.com/geomorphR/geomorph/wiki/advanced.procD.lm-for-pairwise-tests-and-model-comparisons)  
