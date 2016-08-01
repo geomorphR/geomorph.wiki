@@ -9,6 +9,7 @@
 [Combining 3D arrays](https://github.com/geomorphR/geomorph/wiki/Using-abind-to-Combine-3D-Arrays)  
 [Plotting a PCA biplot with TPS grids](https://github.com/geomorphR/geomorph/wiki/Plotting-PCA-with-TPS-grids)   
 [Shape changes and hypothetical shapes](https://github.com/geomorphR/geomorph/wiki/Shape-Changes-and-Hypothetical-Shapes)  
+[Averaging data by group](https://github.com/geomorphR/geomorph/wiki/Averaging-data-by-group)  
 [ANOVAS part 1](https://github.com/geomorphR/geomorph/wiki/ANOVAs-and-geomorph)  
 [ANOVAS part 2](https://github.com/geomorphR/geomorph/wiki/advanced.procD.lm-for-pairwise-tests-and-model-comparisons)  
 
