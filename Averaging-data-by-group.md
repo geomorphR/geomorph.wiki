@@ -22,7 +22,7 @@ rownames(means) <- levels(group)
 Now the resulting means object is a 2D array of group-means shape data, which can be reverted to a 3D array using `arrayspecs`
 
 Why is `aggregate` good? 
-1. You can use any function in FUN. e.g., FUN = mean, sd, var, etc. Even make a special one as a separate function, if you like.
+1. You can use any function in FUN. e.g., FUN = mean, sd, var, etc. Even make a special one as a separate function, if you like.  
 
 2. It can aggregate over multiple factors. For example,
 ```{r eval = FALSE}
@@ -32,7 +32,8 @@ will produce group means for all levels of B within all levels of A. This is the
 ```{r eval = FALSE}
 group <- factor(paste(A, B))
 means <- aggregate(x ~ group, FUN=mean)
-```
+```  
+
 Remember, `aggregate` can be used on any 2D matrix or vector of data, e.g. centroid size, or other measurement data in your analyses.
 
 --- Emma Sherratt & Mike Collyer
