@@ -1,7 +1,7 @@
 ![](https://github.com/geomorphR/geomorph/blob/gh-pages/images/geomorph.png)
 
 # Getting started:
-[How to Install geomorph](https://github.com/geomorphR/geomorph/wiki/Installing-geomorph)  
+[How to Install _geomorph_](https://github.com/geomorphR/geomorph/wiki/Installing-geomorph)  
 [Download the user guide PDF](https://github.com/geomorphR/geomorph/blob/gh-pages/Quick_Guide_to_Geomorph-3.0.pdf)  
 
 # Tips and Tricks wikis:
@@ -19,6 +19,6 @@
 
 
 ## Need more help?
-[Contact us in the geomorph forum](https://groups.google.com/d/forum/geomorph-r-package)  
+[Contact us in the _geomorph_ forum](https://groups.google.com/d/forum/geomorph-r-package)  
 
 
