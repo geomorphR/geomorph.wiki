@@ -11,8 +11,6 @@ The first thing to do is to change the 3D array data into a 2D matrix with geomo
   x <- two.d.array(data)
 ```
 The simplest way to approach this problem is to use the function `aggregate`, a function which computes summary statistics of data subsets:
-
-2) Simply
 ```{r eval = FALSE}
 means <- aggregate(x ~ group, FUN=mean)
 ```
@@ -35,5 +33,6 @@ will produce group means for all levels of B within all levels of A. This is the
 group <- factor(paste(A, B))
 means <- aggregate(x ~ group, FUN=mean)
 ```
+Remember, `aggregate` can be used on any 2D matrix or vector of data, e.g. centroid size, or other measurement data in your analyses.
 
 --- Emma Sherratt & Mike Collyer
