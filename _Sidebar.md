@@ -11,7 +11,7 @@
 [Plotting a PCA biplot with TPS grids](https://github.com/geomorphR/geomorph/wiki/Plotting-PCA-with-TPS-grids) 
 [Averaging data by group](https://github.com/geomorphR/geomorph/wiki/Averaging-data-by-group)    
 ### Statistical analyses  
-[The geomorph data frame](https://github.com/geomorphR/geomorph/wiki/geomorph.data.frame)  
+[_geomorph_ data frame](https://github.com/geomorphR/geomorph/wiki/geomorph.data.frame)  
 [ANOVAS part 1](https://github.com/geomorphR/geomorph/wiki/ANOVAs-and-geomorph)  
 [ANOVAS part 2](https://github.com/geomorphR/geomorph/wiki/advanced.procD.lm-for-pairwise-tests-and-model-comparisons)  
 ### Visualizations 
