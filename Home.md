@@ -18,7 +18,7 @@ and
 `Adams, D.C., M. L. Collyer, and E. Sherratt. 2016 geomorph: Software for geometric morphometric analyses. R package version 3.0.x. http://cran.r-project.org/web/ packages/geomorph/index.html.`
 
 
-# Here is a list of some general features of the present version of geomorph:
+# Some general features of the present version of _geomorph_:
 
 ## Shape Variable Generation
 * GPA of landmarks (points) and semilandmarks (curve and surface points) using bending energy or Procrustes distance minimization.
@@ -65,6 +65,6 @@ and
 * interactive function for making links (wireframes) used in visualization of shape changes
 * finding outliers
 
-Over time we will incorporate additional routines in geomorph to enhance its flexibility.
+Over time we will incorporate additional routines in _geomorph_ to enhance its flexibility.
 
 Contributors: [Dean Adams](http://www.public.iastate.edu/~dcadams/), [Mike Collyer](https://collyerlab.wordpress.com/), [Antigoni Kaliontzopoulou](http://antigonik.wixsite.com/akaliontzopoulou), and [Emma Sherratt](www.emmasherratt.com)
