@@ -117,7 +117,7 @@ attr(,"contrasts")$species`
 [1] "contr.treatment"
 ```
 
-The fit2 model is more "complex" but contains the element of the fit1 model.  (It can also be seen that the species "effect" allows two means instead of one.  The first species becomes the intercept [second column = 0] and the second species changes the value of the intercept [second column = 1].  More on this here.)  If one wanted to evaluate the species effect, he could compare the error produced by the two models, since "species" is contained in one but lacked in the other.  This is what is done with `advanced.procD.lm`, e.g.
+The fit2 model is more "complex" but contains the element of the fit1 model.  (It can also be seen that the species "effect" allows two means instead of one.  The first species becomes the intercept [second column = 0] and the second species changes the value of the intercept [second column = 1].  More on this here.)  If one wanted to evaluate the species effect, they could compare the error produced by the two models, since "species" is contained in one but lacked in the other.  This is what is done with `advanced.procD.lm`, e.g.
 
 ```{r eval = FALSE}
 > advanced.procD.lm(fit1, fit2)
@@ -454,37 +454,9 @@ Jord:Allo       1.00     0.020      1.000      0.580
 Jord:Symp       0.02     1.000      0.578      0.001
 Teyah:Allo      1.00     0.578      1.000      0.002
 Teyah:Symp      0.58     0.001      0.002      1.000
-
-$Slopes.dist
-           Jord:Allo Jord:Symp Teyah:Allo Teyah:Symp
-Jord:Allo  0.0000000 0.2188238  0.1780151  0.1231082
-Jord:Symp  0.2188238 0.0000000  0.2718850  0.2354029
-Teyah:Allo 0.1780151 0.2718850  0.0000000  0.1390140
-Teyah:Symp 0.1231082 0.2354029  0.1390140  0.0000000
-
-$Prob.Slopes.dist
-           Jord:Allo Jord:Symp Teyah:Allo Teyah:Symp
-Jord:Allo      1.000     0.675      0.340      0.425
-Jord:Symp      0.675     1.000      0.418      0.486
-Teyah:Allo     0.340     0.418      1.000      0.511
-Teyah:Symp     0.425     0.486      0.511      1.000
-
-$Slopes.correlation
-              Jord:Allo   Jord:Symp   Teyah:Allo Teyah:Symp
-Jord:Allo   1.000000000  0.01344439 -0.006345334  0.1577696
-Jord:Symp   0.013444387  1.00000000 -0.288490065 -0.3441474
-Teyah:Allo -0.006345334 -0.28849007  1.000000000  0.3397718
-Teyah:Symp  0.157769562 -0.34414737  0.339771753  1.0000000
-
-$Prob.Slopes.cor
-           Jord:Allo Jord:Symp Teyah:Allo Teyah:Symp
-Jord:Allo      1.000     0.317      0.204      0.193
-Jord:Symp      0.317     1.000      0.116      0.045
-Teyah:Allo     0.204     0.116      1.000      0.447
-Teyah:Symp     0.193     0.045      0.447      1.000
 ```
 
-In this case, the LS means comparison is meaningful and the rest can be ignored.  (Sorry, it is too daunting to make a program that anticipates every intention of the user.  Sometimes excessive output is required and it is reliant upon the user to know what he is doing and which output to interpret.)   Likewise, if a significant slope-interaction was observed (i.e., heterogeneity of slopes), then it would be silly to compare LS. means.  _It is imperative that the user understands the models that are used and which output to interpret_.  Here is a little guide.
+In this case, the LS means comparison is meaningful and the rest can be ignored. (Sorry, it is too daunting to make a program that anticipates every intention of the user.  Sometimes excessive output is required and it is reliant upon the user to know what they are doing and which output to interpret.) Likewise, if a significant slope-interaction was observed (i.e., heterogeneity of slopes), then it would be silly to compare LS. means.  _It is imperative that the user understands the models that are used and which output to interpret_.  Here is a little guide.
 
 1. If there is a covariate involved, compare two models: covariate + groups and covariate*groups.  If the ANOVA returns a significant result, re-perform and assign groups = ~groups and slope = ~covariate.  Focus on the slope distance and slope correlations (or angles, if one of the angle options is chosen).  If ANOVA does not return a significant result, go to 2.
 
