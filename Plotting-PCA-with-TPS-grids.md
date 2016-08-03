@@ -6,7 +6,7 @@ Here we explore a few options to do advance of plotting PCAs and TPS grids with 
 
 Publications of geometric morphometric data usually have at least one figure showing the results of a PCA and accompanying shape changes for the plotted axes. For example:
 
-![](https://github.com/geomorphR/geomorph/blob/gh-pages/images/PCA%20with%20shape%20change%20grids.png)
+![](https://github.com/geomorphR/geomorph/blob/gh-pages/geomorph%20user%20guide/PCA%20with%20shape%20change%20grids.png)
 
 ### To make this graph: Let's use the plethodon data example
 ``` {r eval = FALSE}
