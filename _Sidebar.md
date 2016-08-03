@@ -2,7 +2,7 @@
 
 # Getting started:
 [How to Install _geomorph_](https://github.com/geomorphR/geomorph/wiki/Installing-geomorph)  
-[Download the user guide PDF](geomorph/geomorph user guide/Quick_Guide_to_Geomorph-3.0.pdf)  
+[Download the user guide PDF](https://github.com/geomorphR/geomorph/geomorph user guide/Quick_Guide_to_Geomorph-3.0.pdf)  
 
 # Tips and Tricks wikis:
 ### Working with shape data (3D arrays)    
