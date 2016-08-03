@@ -2,7 +2,7 @@ Many users of geomorph may not be aware of the R package _abind_; a useful packa
 
 The 3D array object format is integral to storing shape variables for analysis with _geomorph_ and other R packages designed for geometric morphometric data. As a quick reminder, here is the difference between a 2D and 3D array:
 
-![](https://github.com/geomorphR/geomorph/blob/gh-pages/images/2D%203D%20array.png)
+![](https://github.com/geomorphR/geomorph/blob/gh-pages/geomorph%20user%20guide/2D%203D%20array.png)
 
 A 3D array has 3 dimensions. To access elements:
 `A[ row , column , sheet ]`
