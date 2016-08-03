@@ -11,7 +11,7 @@ When you use `plotTangentSpace` to visualise the variation among individuals in 
 > gp <- as.factor(paste(plethodon$species, plethodon$site))
 > PCA <- plotTangentSpace(Y.gpa$coords, groups = gp, legend=TRUE)
 ```
-![](https://github.com/geomorphR/geomorph/blob/gh-pages/images/PCA.png)
+![](https://github.com/geomorphR/geomorph/blob/gh-pages/geomorph%20user%20guide/PCA.png)
 
 ### `plotTangentSpace` example using plethodon dataset
 
@@ -23,7 +23,7 @@ When you asign to an object, the function returns a list called `$pc.shapes`. In
 > ref <- mshape(Y.gpa$coords) # get mean shape
 > plotRefToTarget(ref, PCA$pc.shapes$PC1max, method = "tps")
 ```
-![](https://github.com/geomorphR/geomorph/blob/gh-pages/images/PC1max%20TPS.png)
+![](https://github.com/geomorphR/geomorph/blob/gh-pages/geomorph%20user%20guide/PC1max%20TPS.png)
 ```{r eval=FALSE}
 > PCA$pc.shapes$PC1max
              [,1]         [,2]
