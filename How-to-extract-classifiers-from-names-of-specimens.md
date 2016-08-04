@@ -11,7 +11,8 @@ Here, the name of the specimen is the binomial species name, followed by it's sp
 Assuming you have a 3D array of the coordinate data, mydata, as read in using readland.tps(), readland.nts() or any other reasonable way.
 
 ```{r eval=F}
-categories <- strsplit(dimnames(mydata)[[3]], "_")  # separates the specimen names by underscore
+categories <- strsplit(dimnames(mydata)[[3]], "_")  
+# separates the specimen names by underscore
 ```
 
 `strspilt` is a very useful base function! If you are using a space, or period, just replace the second option with " " or ".". However it's very good practise to use underscores since spaces can cause REALLY irritating issues (particularly with `read.nexus` and other phylogeny reading functions)
