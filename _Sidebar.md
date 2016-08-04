@@ -3,7 +3,7 @@
 # Getting started:
 [How to Install _geomorph_](https://github.com/geomorphR/geomorph/wiki/Installing-geomorph)  
 [Download the user guide PDF](https://github.com/geomorphR/geomorph/raw/gh-pages/geomorph%20user%20guide/Quick_Guide_to_Geomorph-3.0.pdf)  
-
+[geomorph for multivariate datasets](https://github.com/geomorphR/geomorph/wiki/geomorph-for-multivariate-datasets)  
 # Tips and Tricks wikis:
 [Extracting Classifiers Using Substring](https://github.com/geomorphR/geomorph/wiki/How-to-extract-classifiers-from-names-of-specimens)  
 ### Preparing and Working with shape data (3D arrays)    
