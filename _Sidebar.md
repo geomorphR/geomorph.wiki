@@ -16,6 +16,7 @@
 [ANOVAS part 2](https://github.com/geomorphR/geomorph/wiki/advanced.procD.lm-for-pairwise-tests-and-model-comparisons)  
 ### Visualizations 
 [Shape changes and hypothetical shapes](https://github.com/geomorphR/geomorph/wiki/Shape-Changes-and-Hypothetical-Shapes)  
+[Plotting and saving 3D shape change figures](https://github.com/geomorphR/geomorph/wiki/Automating-Saving-3D-Shape-Change-Graphs)
 
 
 ## Need more help?
