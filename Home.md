@@ -30,11 +30,11 @@ and
 * Pairwise comparisons among slopes for groups as specified by a linear model
 * Analysis of vectors and trajectories of phenotypic change
 * Testing hypotheses of Modularity 
-* Quantifying the degree of Morphological Integration (both PLS and RV approaches)
+* Quantifying the degree of Morphological Integration
 * Two-Block Partial Least Squares analysis
 * Comparing Morphological Disparity among groups
 * Phylogenetic Comparative Methods
-* Assessment of phylogenetic signal (multivariate Kappa and tree length methods)
+* Assessment of phylogenetic signal (multivariate Kappa)
 * Calculation of rate of trait evolution
 * Assessment of degree of phylogenetic morphological covariation
 * Phylogenetic ANOVA/regression for shape data
