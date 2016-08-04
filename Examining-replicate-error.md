@@ -50,27 +50,36 @@ Remember, all this can be done by accessing the parts of the ANOVA table using r
 A Worked example for the most simple case of two sets of replicates from a single set of images, without symmetry:
 ```{r eval=F}
 > library(geomorph)
-> data <- readland.tps("XXX.txt", specID = "ID")
-[1] "Not all specimens have scale. Assuming landmarks have been previously scaled."
-[1] "Specimen names extracted from line ID="
+> data <- readland.tps("XXX.txt", specID = "ID") # reading in a file
 # There are 14 specimens, measured twice
 
 > gpa <- gpagen(data) # perform GPA
 > individuals <- dimnames(gpa$coords)[[3]] # individuals are the specimens
-> rep.er <- procD.lm(gpa$coords ~ factor(individuals)) # in this case we only need individuals in here
-# Type I (Sequential) Sums of Squares and Cross-products
-# 
-# Randomization of Raw Values used
-# 
-#                     df   SS        MS       Rsq     F     Z    P.value
-# factor(individuals) 13 0.174008 0.0133852 0.95569 23.23 1.9735 0.001
-# Residuals           14 0.008067 0.0005762 
-# Total               27 0.182075
+> rep.er <- procD.lm(gpa$coords ~ factor(individuals)) 
+# in this case we only need individuals in here
+Type I (Sequential) Sums of Squares and Cross-products
 
-AOV <- rep.er$aov.table # save the ANOVA table from above in a short object to make the formula easier to read:
+Randomization of Raw Values used
+
+                    df   SS        MS       Rsq     F     Z    P.value
+factor(individuals) 13 0.174008 0.0133852 0.95569 23.23 1.9735 0.001
+Residuals           14 0.008067 0.0005762 
+Total               27 0.182075
+
+AOV <- rep.er$aov.table # save the ANOVA table from above
+# Then calculate repeatability
 ((AOV$MS[1] - AOV$MS[2])/2) / (AOV$MS[2] + ((AOV$MS[1] - AOV$MS[2])/2))
-# 0.9174561
+[1] 0.9174561
 # This is 92% repeatability
 ```
+
+Typically, when one has multiple photos of each individual, it is simplest to set up a factorial model for the analysis. Say you have multiple individuals with 2 photos each. Digitize each photo twice. Now each individual has been digitized 4 times. Create 2 factors: Ind and Rep as: 
+
+`Ind <- as.factor(c(1,1,1,1,2,2,2,2,3,3,3,3)) #etc. for individuals`
+`Rep <- as.factor(c(1,2,1,2,1,2,1,2)) #etc. for replicate digitizing of each image. `
+
+Run the analysis as above with the two terms
+`procD.lm(coords ~ Ind:Rep)`
+The MS terms are SS/df, which take into consideration the number of times each was digitized, and therefore need no further manipulation.
 
 --- Emma Sherratt
