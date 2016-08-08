@@ -41,7 +41,7 @@ So now, if we use the `plotRefToTarget` function to show the shape change from t
 ```{r eval = FALSE}
 plotRefToTarget(ref,PCA$pc.shapes$PC1min, gridPars=gridPar(tar.pt.bg = "blue", tar.link.col="blue", tar.link.lwd=2), method="points", links = scallinks, axes=F)
 ```
-![](https://github.com/geomorphR/geomorph/blob/gh-pages/images/auto%203d%201.jpg)
+![](https://github.com/geomorphR/geomorph/blob/gh-pages/geomorph%20user%20guide/auto%203d%201.jpg)
 
 Now you can just save a screenshot of this:
 ```{r eval = FALSE}
@@ -50,7 +50,7 @@ rgl.snapshot("PC1min_dorsal.png", fmt="png", top=TRUE)
 
 However, in the image above, you'll notice that the scallop is wonky, and that's unappealing. Of course, you can manually reorient the scallop using the left mouse button and rotating it so it is aligned, like this:
 
-![](https://github.com/geomorphR/geomorph/blob/gh-pages/images/auto%203d%202.jpg)
+![](https://github.com/geomorphR/geomorph/blob/gh-pages/geomorph%20user%20guide/auto%203d%202.jpg)
 
 Here's the first BIG TIP of this post: once you've moved it into place, you can save this orientation as follows
 ```{r eval = FALSE}
@@ -94,7 +94,7 @@ BUT WAIT. It gets much better. Say you also want the side view of the scallop. A
 ```{r eval = FALSE}
 open3d(); view3d(fov=0);plot3d(PCA$pc.shapes$PC1min, type="s", asp=F) # open a mesh on rgl
 ```
-![](https://github.com/geomorphR/geomorph/blob/gh-pages/images/auto%203d%203.jpg)
+![](https://github.com/geomorphR/geomorph/blob/gh-pages/geomorph%20user%20guide/auto%203d%203.jpg)
 
 ```{r eval = FALSE}
 usrMat.side <- par3d()$userMatrix # set by hand, adjust specimen into position
@@ -128,7 +128,7 @@ detach(PCA$pc.shapes)  # clean up environment
 ```
 
 Now look in your working directory and you'll find 8 files.
-![](https://github.com/geomorphR/geomorph/blob/gh-pages/images/auto%203d%204.jpg)
+![](https://github.com/geomorphR/geomorph/blob/gh-pages/geomorph%20user%20guide/auto%203d%204.jpg)
 
 There is so much more you can do with this - the limits are your imagination! Have fun plotting!
 
