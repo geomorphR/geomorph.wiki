@@ -12,7 +12,7 @@ Publications of geometric morphometric data usually have at least one figure sho
 ``` {r eval = FALSE}
 library(geomorph)
 data(plethodon) 
-Y.gpa<-gpagen(plethodon$land)    #GPA-alignment
+Y.gpa <- gpagen(plethodon$land)    #GPA-alignment
 ```
 
 We'll make a factor out of both the species and site classifiers, creating a factor with four levels:
