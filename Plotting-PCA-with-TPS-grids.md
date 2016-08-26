@@ -114,4 +114,16 @@ https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/plot.html
 http://seananderson.ca/courses/11-multipanel/multipanel.pdf  
 http://www.statmethods.net/advgraphs/parameters.html  
 
+## 3D shape change graphs
+If you want to do the same as this example but your landmark data are 3D, then it is simply one more step.
+
+First you must plot the PC minima and maxima graphs in the rgl window in R. Follow the steps on [this wiki page](https://github.com/geomorphR/geomorph/wiki/Automating-Saving-3D-Shape-Change-Graphs) to do that. Then use the `library(png)` function `readPNG`to read in the file, plot using `rasterImage`, as follows:
+
+``` {r eval = FALSE}
+tmp <- readPNG("PC1min.png") # read in png file
+plot(c(0,dim(tmp)[2]),c(0,dim(tmp)[1]),type="n", axes=F, xlab = "", ylab = "",asp=T) # make empty plot
+rasterImage(tmp,0,0,dim(tmp)[2],dim(tmp)[1]) # plot png file
+```
+This can be substituted into the code above to plot 2D screenshots of the 3D graphs onto the 2D tangent space.
+
 --- Emma Sherratt
