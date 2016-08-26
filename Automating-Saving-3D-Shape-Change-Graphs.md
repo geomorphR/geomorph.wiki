@@ -8,7 +8,8 @@ Let's use the scallop dataset in _geomorph_.
 
 ```{r eval = FALSE}
 data(scallops)
-Y.gpa <- gpagen(A=scallops$coorddata, curves=scallops$curvslide, surfaces=scallops$surfslide) # Procrustes superimposition
+Y.gpa <- gpagen(A=scallops$coorddata, curves=scallops$curvslide, 
+surfaces=scallops$surfslide) # Procrustes superimposition
 PCA <- plotTangentSpace(Y.gpa$coords)# PCA and save the results to an object
 ref <- mshape(Y.gpa$coords) # get the mean shape
 ```
@@ -39,7 +40,8 @@ scallinks
 
 So now, if we use the `plotRefToTarget` function to show the shape change from the mean along PC1 to the negative end:
 ```{r eval = FALSE}
-plotRefToTarget(ref,PCA$pc.shapes$PC1min, gridPars=gridPar(tar.pt.bg = "blue", tar.link.col="blue", tar.link.lwd=2), method="points", links = scallinks, axes=F)
+plotRefToTarget(ref,PCA$pc.shapes$PC1min, gridPars=gridPar(tar.pt.bg = "blue", 
+tar.link.col="blue", tar.link.lwd=2), method="points", links = scallinks, axes=F)
 ```
 ![](https://github.com/geomorphR/geomorph/blob/gh-pages/geomorph%20user%20guide/auto%203d%201.jpg)
 
@@ -76,7 +78,8 @@ Note that here I've also set the field of view, FOV, to 0, which is parallel pro
 All together:
 ```{r eval = FALSE}
 open3d(FOV=0, userMatrix = usrMat.top)
-plotRefToTarget(ref,PCA$pc.shapes$PC1min,gridPars=gridPar(tar.pt.bg = "blue", tar.link.col="blue", tar.link.lwd=2), method="points", links = scallinks, axes=F)
+plotRefToTarget(ref,PCA$pc.shapes$PC1min,gridPars=gridPar(tar.pt.bg = "blue", 
+tar.link.col="blue", tar.link.lwd=2), method="points", links = scallinks, axes=F)
 rgl.snapshot("PC1min_dorsal.png", fmt="png", top=TRUE)
 ```
 
@@ -119,7 +122,8 @@ attach(PCA$pc.shapes) # so we can call each PC shape from this list
 for(i in PCs){
   for(j in views){
     open3d(FOV=0, userMatrix=as.name(paste("usrMat", j, sep=".")), windowRect=windowRect)
-    plotRefToTarget(ref,get(i),gridPars=gridPar(tar.pt.bg = "blue", tar.link.col="blue", tar.link.lwd=2), method="points", links = scallinks, axes=F)
+    plotRefToTarget(ref,get(i),gridPars=gridPar(tar.pt.bg = "blue", 
+tar.link.col="blue", tar.link.lwd=2), method="points", links = scallinks, axes=F)
     filename <- paste("Wireframe_",i,"_",j,".png", sep="")
     rgl.snapshot(filename, fmt="png", top=TRUE)
     rgl.close() # closes the window!
