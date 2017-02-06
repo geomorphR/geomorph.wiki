@@ -1,5 +1,5 @@
 # Getting Started: Installing *geomorph*
-These instructions assume you already have *R* (and perhaps also RStudio) installed. See <https://www.r-project.org/>
+These instructions assume you already have *R* (and perhaps also RStudio) installed. See <https://www.r-project.org/> "Download and Install R". For Mac users, please also install [XQuartz](https://www.xquartz.org/).
 
 In R, to install *geomorph*:
 ```{r eval=FALSE}
