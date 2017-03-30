@@ -105,9 +105,9 @@ plotRefToTarget(ref,PCA$pc.shapes$PC1min,outline=plethodon$outline)
 # Item 3
 plotRefToTarget(ref,PCA$pc.shapes$PC1max,outline=plethodon$outline)
 # Item 4
-plotRefToTarget(ref,PCA$pc.shapes$PC2min,outline=plethodon$outline)
-# Item 5
 plotRefToTarget(ref,PCA$pc.shapes$PC2max,outline=plethodon$outline)
+# Item 5
+plotRefToTarget(ref,PCA$pc.shapes$PC2min,outline=plethodon$outline)
 ```
 Resources to learn more about plotting in R:  
 https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/plot.html  
