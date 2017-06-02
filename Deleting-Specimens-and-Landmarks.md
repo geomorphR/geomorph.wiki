@@ -35,7 +35,7 @@ mydata.new <- mydata[,,-omit]
 This same technique can be applied to landmarks.
 ## Indexing as it applies to *deleting landmarks*. 
 ```{r eval = FALSE}
-mydata.new <- mydata[-5,,)] # this removes landmark 5 from each specimen
+mydata.new <- mydata[-5,,] # this removes landmark 5 from each specimen
 dim(mydata.new)
 [1] 11  2 40
 ```
