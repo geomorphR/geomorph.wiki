@@ -15,7 +15,7 @@ When using _geomorph_ in publications, please cite the publication and software 
 
 and
 
-`Adams, D.C., M. L. Collyer, A. Kaliontzopoulou, and E. Sherratt. 2016 geomorph: Software for geometric morphometric analyses. R package version 3.0.2 http://cran.r-project.org/web/packages/geomorph/index. html.`
+`Adams, D.C., M. L. Collyer, A. Kaliontzopoulou, and E. Sherratt. 2016 geomorph: Software for geometric morphometric analyses. R package version 3.0.3 http://cran.r-project.org/web/packages/geomorph/index. html.`
 
 
 # Some general features of the present version of _geomorph_:
