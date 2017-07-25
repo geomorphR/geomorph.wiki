@@ -15,7 +15,7 @@ _Single specimen format:_ The parameter line contains 5 or 6 elements, and must 
 ## So what does this mean for using _geomorph_ functions?
 
 Multiple specimen format: use `readland.nts(file)` 
-Note that this function requires a single file name to be input. To read in several files of this format and concatenate together as a single 3D array read this post.
+Note that this function requires a single file name to be input. To read in several files of this format and concatenate together as a single 3D array read [this post](https://github.com/geomorphR/geomorph/wiki/Reading-multiple-data-files).
 
 Single specimen format: use `readmulti.nts(filelist)`
 Note that this function requires a character vector of file names to be input (can be made using `list.files`). This character vector can have a single file name, or many.
