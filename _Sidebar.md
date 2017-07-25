@@ -6,6 +6,7 @@
 * [geomorph for multivariate datasets](https://github.com/geomorphR/geomorph/wiki/geomorph-for-multivariate-datasets)  
 # Tips and Tricks wikis:
 * [Extracting classifiers using substring](https://github.com/geomorphR/geomorph/wiki/How-to-extract-classifiers-from-names-of-specimens)  
+* [Reading NTS files](https://github.com/geomorphR/geomorph/wiki/Reading-NTS-files)
 ### Preparing and working with shape data   
 * [Combining 3D arrays](https://github.com/geomorphR/geomorph/wiki/Using-abind-to-Combine-3D-Arrays)   
 * [Deleting specimens and landmarks](https://github.com/geomorphR/geomorph/wiki/Deleting-Specimens-and-Landmarks)     
