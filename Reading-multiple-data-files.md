@@ -8,15 +8,18 @@ abind is a great library to concatenate 3D arrays quickly and efficiently
 
 First make a character vector of the file names
 
-`filelist <- list.files(pattern = ".dta") 
-
+```{r eval = FALSE}
+filelist <- list.files(pattern = ".dta")
+```
 here the file is a .dta file (NTS multiple specimen format)
 
 You can also add `path=` option in here if you wish, else it lists the files from the working directory
 
 Then simply, make an empty object that will be the 3D array of coordinate data
 
-`mydata <- NULL`
+```{r eval = FALSE}
+mydata <- NULL
+```
 
 And then loop over the file list
 
