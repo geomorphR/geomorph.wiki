@@ -20,27 +20,25 @@ Then simply, make an empty object that will be the 3D array of coordinate data
 
 And then loop over the file list
 
-`for(i in filelist){ mydata <- abind(mydata, readland.nts(i))}`
+```{r eval = FALSE}
+for(i in filelist){ mydata <- abind(mydata, readland.nts(i))}
+```
 
 The dimnames of mydata are the specimen labels listed within each file
 
 Perhaps you want to know which file the data came from. Simply:
 
-`filelist <- list.files(pattern = ".dta")`
 
-`mydata <- NULL`
-
-`for(i in filelist){`
-
-  `tmp <- readland.nts(i)`
-
-  `mydata$coords <- abind(mydata$coords, tmp)`
-
-  `mydata$names <- rbind(mydata$names,cbind(dimnames(tmp)[[3]], i))`
-
-`}`
-
-`colnames(mydata$names) <- c("specimen", "file")`
+```{r eval = FALSE}
+filelist <- list.files(pattern = ".dta")
+mydata <- NULL
+for(i in filelist){
+  tmp <- readland.nts(i)
+  mydata$coords <- abind(mydata$coords, tmp)
+  mydata$names <- rbind(mydata$names,cbind(dimnames(tmp)[[3]], i))
+  }
+colnames(mydata$names) <- c("specimen", "file")
+```
 
 This will return mydata which is a list, containing `$coords` and `$names`, where `$coords` are the raw coordinate data, named by the specimen name inside the .dta file, and `$names` is a dataframe with the name of the specimens in first column and the name of the .dta file they came from in the second column.
 
