@@ -14,7 +14,12 @@ Let's say you are taking photographs of your specimens. They are rather rounded 
 In this instance we could take two sets of pictures, each time removing and positioning the specimen. And we could digitize each image twice, preferably in different sessions (another day or week). This would give us 4 sets of landmark data for each specimen.
 
 If it were me, I would label the files:
-              `Individual_photo1_rep1.jpg`
+              `Individual1_photo1_rep1.jpg`
+              `Individual1_photo2_rep1.jpg`
+              `Individual1_photo1_rep2.jpg` 
+              `Individual1_photo2_rep2.jpg` 
+              `Individual2_photo1_rep1.jpg` 
+              `Individual2_photo2_rep1.jpg` etc.
 Where I have the specimen ID of the individual, followed by which picture (photo1 or photo2) and then the digitizing replicate (rep1 or rep2).
 
 ### To test for differences between landmark sets:
@@ -29,6 +34,7 @@ procD.lm(Y.gpa$coords ~ ind:photo:rep)
 # photo is a vector designating whether the photo is 1 or 2
 # rep is a vector designating whether the replicate is 1 or 2
 ```
+Therefore, from the name scheme of the files above, `ind` would be `c("Individual1","Individual1","Individual1", "Individual1","Individual2","Individual2", ...)`, `photo` would be `c(1,2,1,2,1,2,...)` and `rep` would be `c(1,1,2,2,1,1,...)
 
 (Tip! Use `strsplit` to make these classifier vectors from the photo names)
 
