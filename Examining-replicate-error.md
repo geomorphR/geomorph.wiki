@@ -34,9 +34,9 @@ procD.lm(Y.gpa$coords ~ ind:photo:rep)
 # photo is a vector designating whether the photo is 1 or 2
 # rep is a vector designating whether the replicate is 1 or 2
 ```
-Therefore, from the name scheme of the files above, `ind` would be `c("Individual1","Individual1","Individual1", "Individual1","Individual2","Individual2", ...)`, `photo` would be `c(1,2,1,2,1,2,...)` and `rep` would be `c(1,1,2,2,1,1,...)
+Therefore, from the name scheme of the files above, `ind` would be `c("Individual1","Individual1","Individual1", "Individual1","Individual2","Individual2", ...)`, `photo` would be `c(1,2,1,2,1,2,...)` and `rep` would be `c(1,1,2,2,1,1,...)`
 
-(Tip! Use `strsplit` to make these classifier vectors from the photo names)
+Tip! Use `strsplit` to make these classifier vectors from the photo names
 
 See here we use `:` in the model term - this means we are performing a nested ANOVA. 
 
@@ -81,7 +81,7 @@ AOV <- rep.er$aov.table # save the ANOVA table from above
 
 Typically, when one has multiple photos of each individual, it is simplest to set up a factorial model for the analysis. Say you have multiple individuals with 2 photos each. Digitize each photo twice. Now each individual has been digitized 4 times. Create 2 factors: Ind and Rep as: 
 
-`Ind <- as.factor(c(1,1,1,1,2,2,2,2,3,3,3,3)) #etc. for individuals`
+`Ind <- as.factor(c(Ind1,Ind1,Ind1,Ind1,Ind2,Ind2,Ind2,Ind2,Ind3,Ind3,Ind3,Ind3)) #etc. for individuals`
 `Rep <- as.factor(c(1,2,1,2,1,2,1,2)) #etc. for replicate digitizing of each image. `
 
 Run the analysis as above with the two terms
