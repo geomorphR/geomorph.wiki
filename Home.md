@@ -67,4 +67,4 @@ and
 
 Over time we will incorporate additional routines in _geomorph_ to enhance its flexibility.
 
-Contributors: [Dean Adams](http://www.public.iastate.edu/~dcadams/), [Mike Collyer](https://collyerlab.wordpress.com/), [Antigoni Kaliontzopoulou](http://antigonik.wixsite.com/akaliontzopoulou), and [Emma Sherratt](www.emmasherratt.com)
+Contributors: [Dean Adams](http://www.public.iastate.edu/~dcadams/), [Mike Collyer](https://collyerlab.wordpress.com/) and [Antigoni Kaliontzopoulou](http://antigonik.wixsite.com/akaliontzopoulou)
