@@ -4,9 +4,7 @@
 _geomorph_ is a freely available software package for geometric morphometric analyses of two- and three-dimensional landmark (shape) data in the *R* statistical computing environment. It can be installed from the Comprehensive *R* Archive Network, [CRAN](http://cran.r-project.org/web/packages/geomorph/).
 Occasionally, we make updates here between uploads to CRAN; users can install via [GitHub](<https://github.com/geomorphR/geomorph>) the current beta version. Details on installation [here](https://github.com/geomorphR/geomorph/wiki/Installing-geomorph).  
 
-_geomorph_ provides routines for all stages of a geometric morphometric analysis in two and three-dimensions. It allows one to read, manipulate, and digitize 2D and 3D landmark data, generate shape variables via Procrustes analysis for points, curves and surfaces, perform statistical analyses of shape variation and covariation, and provide graphical depictions of shapes and patterns of shape variation. _geomorph_  follows the data structures previously utilized in R in the 'shapes' package as well as in [J. Claude's book 'Morphometrics with R'](http://www.springer.com/us/book/9780387777894).
-
-There are two important components of _geomorph_  that we emphasize. First, _geomorph_  allows GPA of both landmarks and semilandmarks for 2D and 3D data. As such, data from points, curves, and surfaces may be combined and used in a geometric morphometric shape analysis. Second, _geomorph_ allows digitization from 3D surface scans directly in R (one can also read in existing data). Thus, one may use the R environment for all stages of a geometric morphometric analysis.
+_geomorph_ provides routines for all stages of a geometric morphometric analysis in two and three-dimensions. It allows one to read and manipulate 2D and 3D landmark data, generate shape variables via Procrustes analysis for points, curves and surfaces, perform statistical analyses of shape variation and covariation, and provide graphical depictions of shapes and patterns of shape variation.
 
 # How to cite _geomorph_
 When using _geomorph_ in publications, please cite the publication and software version. 
@@ -15,10 +13,11 @@ When using _geomorph_ in publications, please cite the publication and software 
 
 and
 
-`Adams, D.C., M. L. Collyer, A. Kaliontzopoulou, and E. Sherratt. 2017 geomorph: Software for geometric morphometric analyses. R package version 3.0.4 http://cran.r-project.org/web/packages/geomorph/index. html.`
+`Adams, D.C., M. L. Collyer, and A. Kaliontzopoulou. 2017 geomorph: Software for geometric morphometric analyses. R package version 3.0.5 http://cran.r-project.org/web/packages/geomorph/index. html.`
 
 
 # Some general features of the present version of _geomorph_:
+The functions of gemorphorph are described in the help file.
 
 ## Shape Variable Generation
 * GPA of landmarks (points) and semilandmarks (curve and surface points) using bending energy or Procrustes distance minimization.
